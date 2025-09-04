@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Motivation Speech Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 AI Motivation Speech Generator</h1>
+            <p>Transform your thoughts into inspiring speeches with the power of artificial intelligence</p>
+        </header>
+
+        <main>
+            <div class="form-section">
+                <h2>Generate Your Speech</h2>
+                
+                <div class="form-group">
+                    <label for="style">Speech Style:</label>
+                    <select id="style" onchange="toggleCustomStyle()">
+                        <option value="motivational">Motivational</option>
+                        <option value="funny">Funny</option>
+                        <option value="serious">Serious</option>
+                        <option value="professional">Professional</option>
+                        <option value="uplifting">Uplifting</option>
+                        <option value="custom">Custom Style</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="customStyleGroup" style="display: none;">
+                    <label for="customStyle">Custom Style:</label>
+                    <input type="text" id="customStyle" placeholder="Enter your custom style...">
+                </div>
+
+                <div class="form-group">
+                    <label for="prompt">What do you need motivation for?</label>
+                    <textarea id="prompt" placeholder="Describe your situation, feelings, or what you need motivation for..." rows="4"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="wordCount">Word Count:</label>
+                    <input type="number" id="wordCount" value="300" min="100" max="500">
+                </div>
+
+                <button id="generateBtn" onclick="generateSpeech()" class="btn-primary">
+                    🎯 Generate Speech
+                </button>
+            </div>
+
+            <div class="result-section" id="resultSection" style="display: none;">
+                <h2>Your Generated Speech</h2>
+                <div class="speech-content" id="speechContent"></div>
+                
+                <div class="audio-controls">
+                    <h3>Convert to Audio</h3>
+                    <div class="form-group">
+                        <label for="voiceSelect">Voice:</label>
+                        <select id="voiceSelect">
+                            <option value="en-US_AllisonV3Voice">Allison (Professional)</option>
+                            <option value="en-US_MichaelV3Voice">Michael (Serious)</option>
+                            <option value="en-US_EmmaExpressive">Emma (Expressive)</option>
+                            <option value="en-US_LisaV3Voice">Lisa (Clear)</option>
+                            <option value="en-GB_CharlotteV3Voice">Charlotte (British)</option>
+                        </select>
+                    </div>
+                    <button id="audioBtn" onclick="generateAudio()" class="btn-secondary">
+                        🔊 Generate Audio
+                    </button>
+                    <div id="audioPlayer" style="display: none;"></div>
+                </div>
+            </div>
+
+            <div class="loading" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Generating your motivational speech...</p>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by GPT-2 & IBM Watson | Made with ❤️ and AI</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
